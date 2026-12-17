@@ -26,9 +26,9 @@ export interface IslandWorldOptions {
 
 const avatarColors: Record<AvatarId, { shirt: number; accent: number }> = {
   cendrawasih: { shirt: 0x4d74e8, accent: 0xf6c453 },
-  'kura-kura-laut': { shirt: 0x39a96b, accent: 0x75d5c5 },
-  'kupu-kupu-pelangi': { shirt: 0xd85ca8, accent: 0xf3c84b },
-  'kucing-hutan': { shirt: 0xb86b45, accent: 0xf0d09b },
+  penyu: { shirt: 0x39a96b, accent: 0x75d5c5 },
+  kupu: { shirt: 0xd85ca8, accent: 0xf3c84b },
+  kucing: { shirt: 0xb86b45, accent: 0xf0d09b },
 };
 
 const box = (size: [number, number, number], color: number): THREE.Mesh =>

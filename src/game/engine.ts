@@ -97,7 +97,7 @@ export function createGame(
     getIslandQuestions: (islandCode) => [...(islands.get(islandCode) ?? [])],
     start: (playerName) => { state = { ...state, playerName: playerName.trim().slice(0, 24), screen: 'map' }; },
     openMap: () => { state = { ...state, screen: 'map' }; },
-    openIsland: (islandCode) => { if (!islands.has(islandCode)) return; state = { ...state, screen: 'island_play', islandCode, questionIndex: 0 }; resetQuestion(); },
+    openIsland: (islandCode) => { if (islandCode !== 'HUB' && !islands.has(islandCode)) return; state = { ...state, screen: 'island_play', islandCode, questionIndex: 0 }; resetQuestion(); },
     openQuestionById: (questionId) => {
       if (state.screen !== 'island_play' || state.wellnessBreakPending) return;
       const questionIndex = islandQuestions().findIndex((question) => question.item.question_id === questionId);

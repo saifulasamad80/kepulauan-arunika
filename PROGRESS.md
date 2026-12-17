@@ -11,6 +11,8 @@
 - Status repository: bukan repository Git
 - Status rilis: belum final; seluruh item memerlukan tinjauan Guru/SME
 
+- S7-01 implementasi companion/avatar unlock dan alur direct-to-3D selesai secara kode. Validasi akhir: `validate:bank` lulus, `typecheck` lulus, `npm test` lulus (`44/44`), dan `build` lulus; warning ukuran vendor Three.js tetap non-fatal. Test awal yang mengharapkan default avatar lama sudah diperbarui sesuai kontrak S7-01 (`kupu`).
+
 ## Artefak lokal yang tersedia
 
 | Artefak | Pulau | Rentang ID | Jumlah | Status audit struktural |

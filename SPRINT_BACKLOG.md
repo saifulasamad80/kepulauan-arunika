@@ -101,6 +101,16 @@
 
 ---
 
+## Sprint 7 — Alur Petualangan Organik (*Direct-to-3D* & *Running by Doing*) (SELESAI)
+
+**Tujuan Sprint 7:** Membuat pengalaman masuk game terasa seperti petualangan *open-world* sesungguhnya — klik **Mulai Bertualang** langsung terjun ke Dunia 3D (Alun-Alun Utama / Hub), lalu **Teman Penjelajah** terbuka secara progresif saat pemain berjalan mengunjungi tiap habitat di dalam map (*running by doing*), bukan dipilih semua di layar awal.
+
+| ID | Tiket | Status | Dependensi | Ringkasan Deliverable |
+|---|---|---|---|---|
+| `S7-01` | *Direct-to-3D* Onboarding + Unlock Teman Penjelajah Progresif (*Running by Doing*) | `DONE` | `S6-03` | Onboarding tanpa pilih teman langsung masuk 3D `HUB`, `src/game/companions.ts` membuka teman saat masuk habitat (`TP`/`HB`/`RA`) dengan selebrasi + ganti teman aktif live di `📖 Buku Koleksi` (termasuk starter `kupu`) tanpa reset 3D, `44/44` unit test & live playtest lulus |
+
+---
+
 ## Catatan & Risiko Aktif (Dipantau Scrum Master)
 
 - **Variasi nama `question_format` & `subject` lintas artefak:** Artefak lama (mis. Lembah Warna) memakai `pilihan_ganda`, `benar_salah`, `mengurutkan`, `skenario`, `observasi_visual`, sedangkan artefak lain memakai `multiple_choice`, `sequencing`, `scenario_based`, `visual_observation`, `audio_observation`, `calculation`, `logic`, `matching`. Di Sprint 1, tangani lewat **runtime adapter** agar file JSON kanonik tidak berubah sepihak.

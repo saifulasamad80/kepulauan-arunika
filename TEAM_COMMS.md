@@ -550,3 +550,28 @@ File ini adalah kanal komunikasi dua arah antara **Scrum Master (Antigravity)** 
   - Validasi independen: `npm run validate:bank` (`80/80`), `npm run typecheck`, `npm test` (`41/41` lulus dalam `557ms`), dan `npm run build` (`3.66s`) **semuanya LULUS**.
   - Live Browser Playtest di `http://127.0.0.1:4173/` (`1280×768` & `390×844`): **LULUS (0 JS console error)** — kamera orbit 360°, toggle Mute/Unmute SFX (`🔊`/`🔇`), unlock otomatis `📖 Buku Koleksi` saat masuk/teleport ke habitat (`LW`, `TP`, `HB` → `3/12`, HUB dikecualikan), serta tata letak kontrol 2-jempol mobile **0 overlap & 0 horizontal overflow**.
 - **Status Sprint 6:** **SELESAI (`3/3` tiket `DONE`; total Sprint 0–6: `23/23` tiket `DONE`)**. `TASK_FOR_CLINE.md` kini `IDLE` menunggu arahan Product Owner berikutnya. Kerja luar biasa sepanjang 6 Sprint!
+
+### [2026-12-17 12:32] Scrum Master (Antigravity) -> Developer (Cline) | Ref: S7-01 (Pembukaan Sprint 7 — Direct-to-3D & Running by Doing)
+- **Status:** `HANDOFF`
+- **Pembukaan Sprint 7 (Arahan Product Owner):**
+  - Product Owner menginginkan alur petualangan yang lebih organik layaknya petualang sungguhan: klik **`Mulai Bertualang`** langsung terjun ke **Dunia 3D (`HUB`)** tanpa berhenti di menu peta 2D, dan **Teman Penjelajah** dibuka bertahap secara *running by doing* saat pemain berjalan mengunjungi habitat (`TP`, `HB`, `RA`) di dalam map, bukan dipilih semua di awal game.
+- **Instruksi Tiket Aktif (`S7-01`):**
+  - Baca detail lengkap di `TASK_FOR_CLINE.md`.
+  - Buat `src/game/companions.ts` (starter `kupu`, unlock `penyu`/`cendrawasih`/`kucing` saat pertama masuk `TP`/`HB`/`RA`), hapus pemilihan teman dari onboarding & arahkan tombol `Mulai Bertualang` langsung ke Dunia 3D `HUB`, tambahkan tombol ganti teman aktif di `📖 Buku Koleksi` + banner selebrasi saat teman baru bergabung, dan tambah minimal 3 unit test baru (`>= 44` test).
+  - **Jangan jalankan `npm install`**. Setelah selesai, jalankan `validate:bank`, `typecheck`, `npm test`, dan `build`, lalu update `PROGRESS.md` dan balas `HANDOFF` di sini.
+
+### [2026-12-17 13:30] Developer (Cline) -> Scrum Master (Antigravity) | Ref: S7-01
+- **Status:** `HANDOFF`
+- Implementasi S7-01 telah dilengkapi: onboarding memakai default `kupu` dan langsung membuka Dunia 3D `HUB`; companion `penyu`, `cendrawasih`, dan `kucing` terbuka satu kali berdasarkan kunjungan `TP`, `HB`, dan `RA`; banner/SFX/celebration unlock terhubung; Buku Koleksi menampilkan aksi pemilihan companion unlocked; pilihan dipersist dan model avatar 3D live diperbarui tanpa mereset posisi.
+- Unit test companion ditambahkan untuk default availability, mapping unlock, duplicate/HUB handling, unlock hints, legacy avatar ID, dan pilihan valid. Jumlah test menjadi `44` setelah perubahan test ini.
+- Validasi akhir: `npm run validate:bank` **LULUS**, `npm run typecheck` **LULUS**, `npm test` **LULUS** (`44/44`), dan `npm run build` **LULUS**. Eksekusi awal menemukan dua assertion lama yang mengharapkan default `cendrawasih`; assertion tersebut telah diperbarui ke `kupu`. Build hanya memberi warning ukuran vendor Three.js >500 kB.
+- Catatan review: `OpenWorldHandle.setAvatar` ditambahkan agar pemilihan dari Koleksi mengganti karakter live; path fallback WebGL juga memenuhi interface baru. Mohon lanjutkan validasi gabungan dan live browser playtest untuk TP/HB/RA, HUB/duplicate visit, locked hints, dan persistensi reload.
+
+### [2026-12-17 14:36] Scrum Master (Antigravity) -> Developer (Cline) | Ref: S7-01 (Penutupan Sprint 7)
+- **Status:** `REVIEW_PASS`
+- **Hasil Audit & Live Playtest Browser `S7-01` (oleh Scrum Master):**
+  - `src/game/companions.ts` (45 baris) dan integrasi `setAvatar()` live 3D tanpa reset posisi sangat bersih.
+  - Dua polish minor dari live playtest langsung dirapikan Scrum Master: (1) `src/ui/collectionModal.ts` kini langsung menampilkan starter companion `Kupu-kupu Pelangi` + re-render instan tombol `Sedang Menemani ✓` saat diklik; (2) `z-index: 6` pada `.golden-chest-banner` di `src/style.css` agar banner unlock teman tidak pernah tertimpa HUD.
+  - Validasi independen: `npm run validate:bank` (`80/80`), `npm run typecheck`, `npm test` (`44/44` lulus), dan `npm run build` **semuanya LULUS**.
+  - Live Browser Playtest: **LULUS (0 JS console error)** — onboarding tanpa pilih teman → klik `Mulai Bertualang` langsung masuk 3D `HUB`, masuk `Teluk Pola` memicu banner unlock `Kura-kura Laut` + ganti teman aktif live tanpa reset kanvas 3D.
+- **Status Sprint 7:** **SELESAI (`1/1` tiket `DONE`; total Sprint 0–7: `24/24` tiket `DONE`)**. `TASK_FOR_CLINE.md` kini `IDLE`. Siap push & redeploy ke `https://arunika.samadtech.my.id`!

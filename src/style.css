@@ -25,7 +25,7 @@ h1, h2, p { margin-top: 0; } h1 { max-width: 14ch; margin-bottom: 1rem; font-siz
 .gameplay { display: flex; flex-direction: column; gap: 12px; }
 .gameplay > .button, .gameplay > .quiet-link, .gameplay > .tts-actions { margin-top: 0; }
 .world-explorer { position: fixed; inset: 0; z-index: 20; overflow: hidden; width: 100vw; height: 100vh; min-height: 100dvh; margin: 0; padding: 0; border-radius: 0; background: #1b3b35; }
-.golden-chest-banner { position: absolute; top: .75rem; left: 50%; z-index: 2; width: min(92vw, 600px); padding: .85rem 1rem; border: 2px solid #f2c94c; border-radius: 1rem; color: #3a2700; background: linear-gradient(135deg, #ffeaa0, #f2c94c); box-shadow: 0 .6rem 1.5rem #07110e88; font-weight: 900; text-align: center; transform: translateX(-50%); animation: golden-chest-pulse 1.8s ease-in-out infinite; }
+.golden-chest-banner { position: absolute; top: .75rem; left: 50%; z-index: 6; width: min(92vw, 600px); padding: .85rem 1rem; border: 2px solid #f2c94c; border-radius: 1rem; color: #3a2700; background: linear-gradient(135deg, #ffeaa0, #f2c94c); box-shadow: 0 .6rem 1.5rem #07110e88; font-weight: 900; text-align: center; transform: translateX(-50%); animation: golden-chest-pulse 1.8s ease-in-out infinite; }
 .golden-chest-marker { fill: #ffd54f; stroke: #fff; stroke-width: 1.5; animation: golden-chest-marker-pulse 1.2s ease-in-out infinite; }
 @keyframes golden-chest-pulse { 50% { transform: translateX(-50%) scale(1.04); } }
 @keyframes golden-chest-marker-pulse { 50% { filter: drop-shadow(0 0 6px #ffd54f); } }

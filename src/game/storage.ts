@@ -5,7 +5,7 @@ import type { IslandCode } from '../world/islandThemes.ts';
 
 export const PROGRESS_STORAGE_KEY = 'arunika_mvp_progress_v1';
 
-export type AvatarId = 'cendrawasih' | 'kura-kura-laut' | 'kupu-kupu-pelangi' | 'kucing-hutan';
+export type AvatarId = 'cendrawasih' | 'penyu' | 'kupu' | 'kucing';
 export type HatId = 'none' | 'explorer' | 'crown' | 'flower';
 
 export interface ExplorerHat { id: HatId; label: string; icon: string; description: string; }
@@ -26,12 +26,12 @@ export interface ExplorerAvatar {
 
 export const EXPLORER_AVATARS: ReadonlyArray<ExplorerAvatar> = [
   { id: 'cendrawasih', label: 'Burung Cendrawasih', icon: '🪶', description: 'Penjelajah langit yang ceria' },
-  { id: 'kura-kura-laut', label: 'Kura-kura Laut', icon: '🐢', description: 'Tenang dan tekun menjelajah' },
-  { id: 'kupu-kupu-pelangi', label: 'Kupu-kupu Pelangi', icon: '🦋', description: 'Penuh warna dan rasa ingin tahu' },
-  { id: 'kucing-hutan', label: 'Kucing Hutan', icon: '🐈', description: 'Berani mengamati sekitar' },
+  { id: 'penyu', label: 'Kura-kura Laut', icon: '🐢', description: 'Tenang dan tekun menjelajah' },
+  { id: 'kupu', label: 'Kupu-kupu Pelangi', icon: '🦋', description: 'Penuh warna dan rasa ingin tahu' },
+  { id: 'kucing', label: 'Kucing Hutan', icon: '🐈', description: 'Berani mengamati sekitar' },
 ];
 
-export const DEFAULT_AVATAR_ID: AvatarId = EXPLORER_AVATARS[0].id;
+export const DEFAULT_AVATAR_ID: AvatarId = 'kupu';
 
 export interface QuestionProgress {
   completed: boolean;
@@ -57,7 +57,13 @@ export interface StoredProgress {
 const blankProgress = (): StoredProgress => ({ version: 1, playerNickname: '', avatarId: DEFAULT_AVATAR_ID, hatId: DEFAULT_HAT_ID, questionProgress: {}, earnedRewards: [], coins: 0, ownedItems: [], equippedItems: [], dailyQuestState: createDailyQuestState(getLocalDateKey()), soundMuted: false, visitedZones: [] });
 let memoryProgress = blankProgress();
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
-const isAvatarId = (value: unknown): value is AvatarId => EXPLORER_AVATARS.some((avatar) => avatar.id === value);
+const LEGACY_AVATAR_IDS: Readonly<Record<string, AvatarId>> = {
+  'cendrawasih': 'cendrawasih',
+  'kura-kura-laut': 'penyu',
+  'kupu-kupu-pelangi': 'kupu',
+  'kucing-hutan': 'kucing',
+};
+const normalizeAvatarId = (value: unknown): AvatarId | null => typeof value === 'string' ? LEGACY_AVATAR_IDS[value] ?? (EXPLORER_AVATARS.some((avatar) => avatar.id === value) ? value as AvatarId : null) : null;
 const isHatId = (value: unknown): value is HatId => EXPLORER_HATS.some((hat) => hat.id === value);
 const isShopItemId = (value: unknown): value is ShopItemId => typeof value === 'string' && SHOP_ITEM_IDS.has(value as ShopItemId);
 const isIslandCode = (value: unknown): value is IslandCode => ['LW', 'TP', 'RA', 'PE', 'HB', 'KJ'].includes(value as IslandCode);
@@ -74,7 +80,7 @@ const parseProgress = (value: unknown): StoredProgress => {
   const equippedItems = Array.isArray(value.equippedItems) ? value.equippedItems.filter((item, index, items): item is ShopItemId => isShopItemId(item) && ownedItems.includes(item) && items.indexOf(item) === index) : [];
   const rawDaily = isRecord(value.dailyQuestState) ? value.dailyQuestState : {};
   const dailyQuestState: DailyQuestState = { dateKey: typeof rawDaily.dateKey === 'string' ? rawDaily.dateKey : getLocalDateKey(), progress: isRecord(rawDaily.progress) ? Object.fromEntries(Object.entries(rawDaily.progress).filter(([, item]) => typeof item === 'number' && Number.isFinite(item)).map(([key, item]) => [key, Math.max(0, Math.floor(item as number))])) : {}, claimedIds: Array.isArray(rawDaily.claimedIds) ? rawDaily.claimedIds.filter((id): id is string => typeof id === 'string').slice(0, 20) : [] };
-  return { version: 1, playerNickname: typeof value.playerNickname === 'string' ? safeNickname(value.playerNickname) : '', avatarId: isAvatarId(value.avatarId) ? value.avatarId : DEFAULT_AVATAR_ID, hatId: isHatId(value.hatId) ? value.hatId : DEFAULT_HAT_ID, questionProgress, earnedRewards: value.earnedRewards.filter((reward): reward is string => typeof reward === 'string').slice(0, 200), coins: typeof value.coins === 'number' && Number.isFinite(value.coins) ? Math.max(0, Math.floor(value.coins)) : 0, ownedItems: [...new Set(ownedItems)], equippedItems, dailyQuestState, soundMuted: value.soundMuted === true, visitedZones: Array.isArray(value.visitedZones) ? [...new Set(value.visitedZones.filter(isIslandCode))] : [] };
+  return { version: 1, playerNickname: typeof value.playerNickname === 'string' ? safeNickname(value.playerNickname) : '', avatarId: normalizeAvatarId(value.avatarId) ?? DEFAULT_AVATAR_ID, hatId: isHatId(value.hatId) ? value.hatId : DEFAULT_HAT_ID, questionProgress, earnedRewards: value.earnedRewards.filter((reward): reward is string => typeof reward === 'string').slice(0, 200), coins: typeof value.coins === 'number' && Number.isFinite(value.coins) ? Math.max(0, Math.floor(value.coins)) : 0, ownedItems: [...new Set(ownedItems)], equippedItems, dailyQuestState, soundMuted: value.soundMuted === true, visitedZones: Array.isArray(value.visitedZones) ? [...new Set(value.visitedZones.filter(isIslandCode))] : [] };
 };
 
 export function loadProgress(): StoredProgress {
